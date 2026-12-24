@@ -112,7 +112,7 @@ The systems to compare with are described in [baselines](baselines/README.md).
 
 ## Build and test
 
-Requires CMake 3.22, a C++17 compiler and CUDA. From the repository root:
+Requires CMake 3.22 and a C++17 compiler. From the `SLAM` folder:
 
 ```
 cmake -S . -B build
@@ -129,15 +129,15 @@ prints a summary:
 load_dataset <folder>
 ```
 
-The executable is in `build/SLAM/Release` with Visual Studio, and in
-`build/SLAM` with single-configuration generators.
+The executable is in `build/Release` with Visual Studio, and in `build` with
+single-configuration generators.
 
 | Format | Folder to pass | Contents read |
 |---|---|---|
 | EuRoC (ASL format) | the sequence folder, containing `mav0` | cameras, IMU, ground truth |
 | KITTI odometry | `<root>/sequences/NN` | cameras, LiDAR, ground truth from `<root>/poses/NN.txt` |
 
-Datasets are large: keep them outside the repository, or in `data/`, which Git
+Datasets are large: keep them outside the repository, or in `data/` at its root, which Git
 ignores. Images and scans are read from disk one at a time, when requested.
 
 ## Status

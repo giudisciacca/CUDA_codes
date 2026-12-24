@@ -1,4 +1,4 @@
-build/*
+build/
 
 # Local datasets (large)
 /data/

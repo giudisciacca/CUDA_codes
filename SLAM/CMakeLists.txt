@@ -1,3 +1,12 @@
+cmake_minimum_required(VERSION 3.22)
+
+project(Slam LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+enable_testing()
+
 add_library(slam STATIC src/dataset.cpp src/png.cpp)
 target_include_directories(slam PUBLIC include)
 target_compile_options(slam PRIVATE
