@@ -23,8 +23,7 @@ __global__ void mandelbrot_kernel(int *out, int W, int H, double x0, double x1, 
 
 
 int main(){
-    auto t0 = std::chrono::steady_clock::now();
-
+    
     int H = 500;
     int W = 700; 
     double x0 = -2.5, x1 = 1.0;
@@ -37,17 +36,20 @@ int main(){
 
     
     int* d_out = nullptr;
+    
     cudaMalloc(&d_out, W * H * sizeof(int));   // dimensione in byte
+auto t0 = std::chrono::steady_clock::now();
 
     mandelbrot_kernel<<<grid, block>>>(d_out, W, H, x0, x1, y0, y1);
     cudaDeviceSynchronize();
+    auto t1 = std::chrono::steady_clock::now();
+    
     cudaMemcpy(out.data(), d_out, W * H * sizeof(int), cudaMemcpyDeviceToHost);
     cudaFree(d_out);
     
-    auto t1 = std::chrono::steady_clock::now();
     
     double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
-    std::cout << "CPU: " << ms << " ms\n";
+    std::cout << "GPU: " << ms << " ms\n";
     
     cudaError_t err = cudaGetLastError();
     if (err != cudaSuccess) std::cerr << cudaGetErrorString(err) << "\n";
